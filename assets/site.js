@@ -236,8 +236,9 @@
     // instant search across every guide on the page
     var q = $("#guide-q"), box = $(".hits");
     if (q && box) {
-      var idx = [], seen = {};
-      $$("[data-cat] a").forEach(function (a) {
+      var idx = [], seen = {}, gi = $("#guide-index");
+      if (gi) { try { JSON.parse(gi.textContent).forEach(function (g) { if (seen[g.h]) return; seen[g.h] = 1; idx.push({ href: g.h, t: g.t, low: g.t.toLowerCase(), code: g.c }); }); } catch (e) {} }
+      if (!idx.length) $$("[data-cat] a").forEach(function (a) {
         var href = a.getAttribute("href"); if (seen[href]) return; seen[href] = 1;
         var t = ($(".t", a) || a).textContent.trim(), ul = a.closest("[data-cat]"), code = (ul && ul.getAttribute("data-code")) || "";
         idx.push({ href: href, t: t, low: t.toLowerCase(), code: code });
