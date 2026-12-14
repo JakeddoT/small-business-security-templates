@@ -107,7 +107,7 @@
       spy = function () {
         var idx = -1, line = w.innerHeight * 0.35;
         for (var i = 0; i < heads.length; i++) if (heads[i].getBoundingClientRect().top < line) idx = i;
-        var end = w.innerHeight + w.scrollY >= root.scrollHeight - 4;
+        var ft = $("footer"), end = w.innerHeight + w.scrollY >= root.scrollHeight - 4 || (ft && ft.getBoundingClientRect().top < w.innerHeight && idx === heads.length - 1);
         if (end) idx = heads.length;
         if (idx === current) return; current = idx;
         links.forEach(function (a, i) { a.classList.toggle("on", i === idx); a.classList.toggle("done", i < idx); });
@@ -128,7 +128,15 @@
           b.textContent = "Copied"; b.classList.add("ok"); setTimeout(function () { b.textContent = "Copy"; b.classList.remove("ok"); }, 1600);
         }, function () {});
       });
-      pre.appendChild(b);
+      var wrap = el("div", "pre-wrap"); pre.parentNode.insertBefore(wrap, pre); wrap.appendChild(pre); wrap.appendChild(b);
+    });
+
+    // wide tables become labelled cards on phones
+    $$(".prose table").forEach(function (t) {
+      var hs = $$("thead th", t).filter(function (h) { return !h.classList.contains("ck-cell"); });
+      if (hs.length < 3) return;
+      t.classList.add("stack");
+      $$("tbody tr", t).forEach(function (r) { var j = 0; Array.prototype.forEach.call(r.cells, function (c) { if (c.classList.contains("ck-cell")) return; var h = hs[j++]; if (h) c.setAttribute("data-label", h.textContent.trim()); }); });
     });
 
     // live checklists: verify each item, seal the list when complete
@@ -163,8 +171,8 @@
       var th = $("thead tr th", t), rows = $$("tbody tr", t);
       if (!th || rows.length < 3 || !CHECK_HEADS[th.textContent.trim().toLowerCase()]) return;
       var hs = $$("thead th", t), di = -1;
-      hs.forEach(function (h, i) { if (/^done\??$/i.test(h.textContent.trim())) di = i; });
-      if (di > -1 && rows.every(function (r) { return r.cells[di] && !r.cells[di].textContent.trim(); })) {
+      hs.forEach(function (h, i) { if (/^(done\??|✔|✓|☐|□)$/i.test(h.textContent.trim())) di = i; });
+      if (di > -1 && rows.every(function (r) { return r.cells[di] && /^[\s☐□]*$/.test(r.cells[di].textContent); })) {
         hs[di].remove(); rows.forEach(function (r) { r.cells[di].remove(); });
       }
       var hc = el("th", "ck-cell"); hc.setAttribute("aria-label", "Done"); hc.textContent = "✓";
