@@ -773,3 +773,64 @@ body:has(.layout:not(.has-toc)) .page-hero .sheet-art{position:absolute;top:50%;
   ::selection{background:#7C3AED;color:#fff}
   .hits mark{background:rgba(232,163,23,.24);color:#FFE2A0;box-shadow:inset 0 -2px 0 rgba(232,163,23,.7)}
 }
+/* Data figures (healthcare breach tracker). Single-series charts get no legend; two-series get legend + direct labels. */
+:root{--dv1:#7C3AED;--dv2:#B7791F}
+.dv-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin:1.6rem 0 .6rem}
+.dv-stat{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:1rem 1rem .9rem;box-shadow:var(--sh-1);display:flex;flex-direction:column;gap:.25rem;position:relative;overflow:hidden}
+.dv-stat::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--dv1)}
+.dv-stat b{font:800 clamp(1.45rem,2.6vw,1.9rem)/1.05 var(--f-head);color:var(--text);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.dv-stat span{font-size:.88rem;line-height:1.3;color:var(--text);font-weight:600}
+.dv-stat small{font-size:.78rem;line-height:1.35;color:var(--muted)}
+.dv-upd{font-size:.86rem;color:var(--muted)}
+.dv{margin:1.6rem 0 2rem;padding:1.1rem 1.1rem .8rem;background:var(--card);border:1px solid var(--rule);border-radius:var(--r);box-shadow:var(--sh-1);position:relative}
+.dv-h{font:700 1rem/1.3 var(--f-head);color:var(--text);margin-bottom:.6rem}
+.dv-svg{display:block;width:100%;height:auto;overflow:visible}
+.dv-grid{stroke:var(--rule);stroke-width:1}
+.dv-base{stroke:var(--muted);stroke-width:1}
+.dv-ax{fill:var(--muted);font:12px var(--f-body)}
+.dv-lab{fill:var(--text);font:13px var(--f-body)}
+.dv-val{fill:var(--text);font:600 12px var(--f-body)}
+.dv-s1{fill:var(--dv1);background:var(--dv1)}
+.dv-s2{fill:var(--dv2);background:var(--dv2)}
+.dv-hit{fill:transparent}
+.dv-bar,.dv-hbar{transition:opacity .2s,filter .2s}
+.dv-col:hover .dv-bar,.dv-row:hover .dv-hbar,.dv-col:focus .dv-bar{filter:brightness(1.18)}
+.dv-col:hover .dv-hit{fill:var(--green-l)}
+.dv-hi{fill:var(--dv2)}
+.dv-legend{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font-size:.85rem;color:var(--text);margin:0 0 .6rem}
+.dv-legend span{display:inline-flex;align-items:center;gap:.45rem}
+.dv-key{width:12px;height:12px;border-radius:3px;display:inline-block}
+.dv-cap{font-size:.84rem;color:var(--muted);margin:.7rem 0 .2rem}
+.dv-table summary{cursor:pointer;font-size:.84rem;color:var(--green-d);padding:.3rem 0}
+.dv-table table{margin-top:.5rem;font-size:.86rem}
+.dv-scroll{overflow-x:auto}
+.dv-tip{position:fixed;z-index:60;pointer-events:none;background:var(--ink);color:#EEF2F8;border:1px solid rgba(186,198,220,.25);border-radius:8px;padding:.45rem .65rem;font:600 .8rem/1.35 var(--f-body);box-shadow:0 12px 30px -10px rgba(0,0,0,.6);opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;max-width:260px}
+.dv-tip.on{opacity:1;transform:none}
+.dv-cite{margin:2rem 0;padding:1.2rem 1.3rem;border:1px dashed var(--dv1);border-radius:var(--r);background:var(--green-l)}
+.dv-cite h2{margin-top:0}
+.dv-cite blockquote{margin:.6rem 0;font-size:.9rem}
+.dv-copy{font:600 .85rem var(--f-body);padding:.5rem .9rem;border-radius:8px;border:1px solid var(--dv1);background:transparent;color:var(--text);cursor:pointer}
+.dv-copy:hover{background:var(--dv1);color:#fff}
+/* motion: bars rise from the baseline, staggered; only once site.js has armed the figure */
+.dv-armed .dv-bar,.dv-armed .dv-hbar{transform:scale(1,0);transform-box:fill-box;transform-origin:50% 100%}
+.dv-armed .dv-hbar{transform:scale(0,1);transform-origin:0 50%}
+.dv-armed .dv-val{opacity:0}
+.dv-armed.in .dv-bar,.dv-armed.in .dv-hbar{transform:none;transition:transform .9s var(--settle) calc(var(--i)*28ms),filter .2s}
+.dv-armed.in .dv-val{opacity:1;transition:opacity .4s calc(var(--i)*40ms + .5s)}
+@media (max-width:860px){.dv-stats{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.dv{padding:.8rem .6rem .6rem}.dv-stat b{font-size:1.35rem}}
+@media screen{:root{--dv1:#9B7BF7;--dv2:#C98A1E}}
+@media print{.dv-armed .dv-bar,.dv-armed .dv-hbar{transform:none!important}.dv-armed .dv-val{opacity:1!important}.dv-copy,.dv-tip{display:none}.dv-table{display:none}}
+@media (max-width:620px){.dv-ax{font-size:21px}.dv-lab{font-size:20px}.dv-val{font-size:19px}}
+.dv-hb{list-style:none;margin:0;padding:0}
+.dv-hb li{display:grid;grid-template-columns:minmax(96px,175px) 1fr;gap:.25rem .8rem;align-items:center;padding:.32rem 0;margin:0;border-radius:6px;cursor:default}
+.dv-hb li::before{display:none}
+.dv-hb li:hover,.dv-hb li:focus{background:var(--green-l);outline:none}
+.dv-hl{font-size:.86rem;color:var(--text);text-align:right;line-height:1.25}
+.dv-tracks{display:flex;flex-direction:column;gap:2px;min-width:0}
+.dv-hrow{display:flex;align-items:center;gap:.45rem;min-width:0}
+.dv-hb .dv-hbar{display:block;height:14px;width:var(--w);border-radius:0 4px 4px 0;flex:none;max-width:calc(100% - 3.2rem)}
+.dv-hb .dv-val{font:600 .78rem/1 var(--f-body);color:var(--text);font-variant-numeric:tabular-nums}
+.dv-armed .dv-hb .dv-hbar{transform:scaleX(0);transform-origin:0 50%}
+.dv-armed.in .dv-hb .dv-hbar{transform:none;transition:transform .9s var(--settle) calc(var(--i)*35ms)}
+@media (max-width:620px){.dv-hb li{grid-template-columns:1fr}.dv-hl{text-align:left;font-weight:600}}

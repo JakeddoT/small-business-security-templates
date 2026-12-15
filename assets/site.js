@@ -345,6 +345,37 @@
     });
   }
 
+  // data figures: bars rise on reveal, hover/focus tooltips, stat count-up, copy-citation button
+  var figs = $$(".dv");
+  if (figs.length) {
+    if (!reduce) { figs.forEach(function (f) { f.classList.add("dv-armed"); }); once(figs, function (f) { f.classList.add("in"); }, { threshold: 0.25 }); }
+    var tip = el("div", "dv-tip"); tip.setAttribute("role", "status"); d.body.appendChild(tip);
+    var show = function (t, x, y) { tip.textContent = t; tip.classList.add("on"); var r = tip.getBoundingClientRect(); tip.style.left = Math.max(8, Math.min(w.innerWidth - r.width - 8, x - r.width / 2)) + "px"; tip.style.top = Math.max(8, y - r.height - 14) + "px"; };
+    var hide = function () { tip.classList.remove("on"); };
+    $$(".dv [data-tip]").forEach(function (g) {
+      g.setAttribute("tabindex", "0");
+      g.addEventListener("pointermove", function (e) { show(g.getAttribute("data-tip"), e.clientX, e.clientY); });
+      g.addEventListener("pointerleave", hide);
+      g.addEventListener("focus", function () { var r = g.getBoundingClientRect(); show(g.getAttribute("data-tip"), r.left + r.width / 2, r.top); });
+      g.addEventListener("blur", hide);
+    });
+    w.addEventListener("scroll", hide, { passive: true });
+  }
+  var stats = $$(".dv-stat b[data-count]");
+  if (stats.length && !reduce) once(stats, function (b) {
+    var m = /^([\d,.]+)(.*)$/.exec(b.textContent); if (!m) return;
+    var raw = m[1], to = parseFloat(raw.replace(/,/g, "")), dec = (raw.split(".")[1] || "").length, t0 = null, comma = raw.indexOf(",") > -1;
+    (function step(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1100), v = to * (1 - Math.pow(1 - k, 3));
+      var s = v.toFixed(dec); if (comma) s = Number(s).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      b.textContent = s + m[2]; if (k < 1) w.requestAnimationFrame(step); else b.textContent = raw + m[2]; })(performance.now());
+  }, { threshold: 0.6 });
+  $$(".dv-copy").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var src = $(btn.getAttribute("data-copy")); if (!src || !navigator.clipboard) return;
+      navigator.clipboard.writeText(src.textContent.trim()).then(function () { var o = btn.textContent; btn.textContent = "Copied"; setTimeout(function () { btn.textContent = o; }, 1600); });
+    });
+  });
+
   reveal($$(".sec-h, .panel, .tile, .tool, .docx, .msp, .ab-head, .alert-band .ab-list li, .nf-in"));
   onScroll();
 })();
