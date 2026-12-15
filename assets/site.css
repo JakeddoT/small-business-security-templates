@@ -708,3 +708,31 @@ html.no-sda .gcards li{animation:none}
 .hub-about p{color:var(--body);line-height:1.7;margin:0 0 .9rem}
 .sec.narrow{padding-top:0;padding-bottom:3.5rem}.sec.narrow .hub-about{margin-top:0;border-top:0;padding-top:3rem}
 .band.ink+.sec.narrow .hub-about{padding-top:3.5rem}
+
+/* Layout fixes 2026-12-14b: guide hero shares the article grid; card grids never leave a ragged last row */
+@media (min-width:1121px){
+  body:has(.layout.has-toc) .page-hero .hero-in{grid-template-columns:minmax(0,var(--read)) 260px;gap:3.5rem;justify-content:center}
+  body:has(.layout.has-toc) .page-hero .sheet-art{justify-self:center}
+}
+body:has(.layout:not(.has-toc)) .page-hero .hero-in{grid-template-columns:minmax(0,var(--read));justify-content:center;position:relative}
+body:has(.layout:not(.has-toc)) .page-hero .sheet-art{position:absolute;top:50%;left:calc(50% + var(--read) / 2 + 3rem);transform:translateY(-50%)}
+@media (max-width:1120px){
+  body:has(.layout) .page-hero .hero-in{grid-template-columns:minmax(0,var(--read));justify-content:center}
+  body:has(.layout) .page-hero .sheet-art{display:none}
+}
+@media (max-width:1380px){body:has(.layout:not(.has-toc)) .page-hero .sheet-art{display:none}}
+
+.prose .related ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem}
+.prose .related ul>li{flex:0 0 calc((100% - 1.4rem) / 3)}
+@media (max-width:700px){.prose .related ul>li{flex-basis:calc((100% - .7rem) / 2)}}
+@media (max-width:440px){.prose .related ul>li{flex-basis:100%}}
+.gcards{display:flex;flex-wrap:wrap;justify-content:center}
+.gcards>li{flex:0 0 calc((100% - 2rem) / 3)}
+@media (max-width:760px){.gcards>li{flex-basis:calc((100% - 1rem) / 2)}}
+@media (max-width:480px){.gcards>li{flex-basis:100%}}
+.docs:not(.three){display:flex;flex-wrap:wrap;justify-content:center}
+.docs:not(.three)>.docx{flex:0 0 calc((100% - 3.6rem) / 4)}
+@media (max-width:900px){.docs:not(.three)>.docx{flex-basis:calc((100% - 2.4rem) / 3)}}
+@media (max-width:820px){.docs:not(.three)>.docx{flex-basis:calc((100% - 1.2rem) / 2)}}
+@media (max-width:540px){.docs:not(.three)>.docx{flex-basis:100%}}
+.hub-hero .hero-in{max-width:calc(var(--wrap) - 2.5rem)}
