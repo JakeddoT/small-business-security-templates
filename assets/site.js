@@ -376,6 +376,15 @@
     });
   });
 
+  /* ---------------------------------------------------------- Gumroad: buy buttons go straight to checkout
+     ?wanted=true makes Gumroad skip the product page (this page already describes the kit) and open
+     checkout. Free / pay-what-you-want products ignore it and show their page as before. Without JS
+     the links still go to the product page. Opt a link out with data-product-page. */
+  $$('a[href*="gumroad.com/l/"]').forEach(function (a) {
+    if (a.hasAttribute("data-product-page")) return;
+    try { var u = new URL(a.href); u.searchParams.set("wanted", "true"); a.href = u.toString(); } catch (e) {}
+  });
+
   reveal($$(".sec-h, .panel, .tile, .tool, .docx, .msp, .ab-head, .alert-band .ab-list li, .nf-in"));
   onScroll();
 })();
