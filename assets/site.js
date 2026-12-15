@@ -385,6 +385,16 @@
     try { var u = new URL(a.href); u.searchParams.set("wanted", "true"); a.href = u.toString(); } catch (e) {}
   });
 
+  /* ---------------------------------------------------------- Cloudflare Web Analytics
+     Cookieless page-view counts (no consent banner needed). Only on the live domain, so local
+     previews don't count as visits. The token is public by design (it ships in every page). */
+  if (location.hostname === "cyberchecklists.com" && !$("script[data-cf-beacon]")) {
+    var cf = d.createElement("script");
+    cf.defer = true; cf.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    cf.setAttribute("data-cf-beacon", '{"token": "361fa5a6700b4cf9bedbe5518d406160"}');
+    d.body.appendChild(cf);
+  }
+
   reveal($$(".sec-h, .panel, .tile, .tool, .docx, .msp, .ab-head, .alert-band .ab-list li, .nf-in"));
   onScroll();
 })();
