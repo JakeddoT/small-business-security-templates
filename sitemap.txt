@@ -63,6 +63,7 @@ https://cyberchecklists.com/msp-quarterly-business-review-template.html
 https://cyberchecklists.com/new-employee-security-onboarding-checklist.html
 https://cyberchecklists.com/nonprofit-cybersecurity-checklist.html
 https://cyberchecklists.com/office-printer-copier-security-checklist.html
+https://cyberchecklists.com/owasp-llm-top-10-2026.html
 https://cyberchecklists.com/partners.html
 https://cyberchecklists.com/password-and-mfa-policy-template.html
 https://cyberchecklists.com/password-manager-rollout-small-business.html
