@@ -17,6 +17,7 @@ https://cyberchecklists.com/data-breach-notification-laws-by-state.html
 https://cyberchecklists.com/data-retention-policy-template.html
 https://cyberchecklists.com/deepfake-voice-ceo-fraud-small-business.html
 https://cyberchecklists.com/device-and-office-security-guides.html
+https://cyberchecklists.com/dmarc-spf-checker.html
 https://cyberchecklists.com/do-you-need-microsoft-365-backup.html
 https://cyberchecklists.com/domain-name-security-checklist-small-business.html
 https://cyberchecklists.com/edr-vs-antivirus-small-business.html
