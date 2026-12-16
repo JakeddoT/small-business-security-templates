@@ -278,8 +278,8 @@ li.more-in{animation:hit .4s var(--settle) both;animation-delay:calc(var(--i) * 
 @keyframes marquee{to{transform:translateX(-50%)}}
 
 /* tools + steps */
-.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
-@media (max-width:1020px){.tools{grid-template-columns:1fr 1fr}}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:1rem}
+@media (max-width:1020px){.tools{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
 @media (max-width:560px){.tools{grid-template-columns:1fr}}
 .tool{position:relative;display:flex;flex-direction:column;padding:1.35rem;background:var(--card);border:1px solid var(--rule);border-radius:var(--r);color:var(--body);text-decoration:none;box-shadow:var(--sh-1);transition:transform .45s var(--settle),box-shadow .35s}
 .tool:hover{transform:translateY(-4px);box-shadow:var(--sh-2);color:var(--body)}
