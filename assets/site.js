@@ -395,6 +395,28 @@
     d.body.appendChild(cf);
   }
 
+  /* ---------------------------------------------------------- Google Ads conversion tracking
+     Loads the Google tag (AW-18255390845) on the live domain only. A conversion is counted when a
+     visitor clicks through to the Gumroad store (template "Get it" buttons), not on every page view. */
+  if (location.hostname === "cyberchecklists.com" && !w.gtag) {
+    var AW = "AW-18255390845", AW_CONV = AW + "/5MDECL2IuM0dEP3Q7IBE";
+    w.dataLayer = w.dataLayer || [];
+    w.gtag = function () { w.dataLayer.push(arguments); };
+    w.gtag("js", new Date());
+    w.gtag("config", AW);
+    var gt = d.createElement("script");
+    gt.async = true; gt.src = "https://www.googletagmanager.com/gtag/js?id=" + AW;
+    d.head.appendChild(gt);
+    d.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest && e.target.closest("a[href]");
+      if (!a) return;
+      var host = "";
+      try { host = new URL(a.href, location.href).hostname; } catch (err) { return; }
+      if (!/(^|\.)gumroad\.com$/.test(host)) return;
+      w.gtag("event", "conversion", { send_to: AW_CONV, value: 1.0, currency: "USD", transport_type: "beacon" });
+    }, true);
+  }
+
   reveal($$(".sec-h, .panel, .tile, .tool, .docx, .msp, .ab-head, .alert-band .ab-list li, .nf-in"));
   onScroll();
 })();
