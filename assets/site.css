@@ -858,3 +858,22 @@ body:has(.layout:not(.has-toc)) .page-hero .sheet-art{position:absolute;top:50%;
 .dmc code.rec{display:block;white-space:pre-wrap;word-break:break-all;margin:.45rem 0 0;padding:.55rem .65rem;font-size:.82rem;background:var(--paper);border:1px solid var(--rule-2);border-radius:6px}
 .dmc-note{font-size:.88rem;color:var(--muted);margin:.8rem 0 0}
 @media (max-width:560px){.dmc-row{grid-template-columns:1fr}}
+
+/* AI app risk scorer (ai-app-risk-assessment.html) */
+.ars-lead{margin:0 0 .8rem;font-weight:600}
+.ars-qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.6rem;margin-bottom:1rem}
+.ars-q{display:flex;gap:.6rem;align-items:flex-start;padding:.7rem .8rem;border:1.5px solid var(--rule);border-radius:10px;background:var(--paper);cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.ars-q:hover{transform:translateY(-2px);border-color:var(--dv1,#7C3AED)}
+.ars-q:has(input:checked){border-color:var(--dv1,#7C3AED);background:var(--card);box-shadow:0 0 0 3px color-mix(in srgb,var(--dv1,#7C3AED) 18%,transparent)}
+.ars-q input{margin-top:.2rem;width:1.1rem;height:1.1rem;accent-color:var(--dv1,#7C3AED);flex:none}
+.ars-q b{display:block;font:600 .95rem/1.3 var(--f-head)}
+.ars-q small{display:block;color:var(--muted);font-size:.84rem;line-height:1.35;margin-top:.15rem}
+.ars-bar{height:12px;border-radius:999px;background:var(--paper-2);overflow:hidden;margin:.2rem 0 .3rem}
+.ars-bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--green-d),var(--amber),var(--red));transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.ars-cap{display:block;font:600 .8rem/1.3 var(--f-mono);color:var(--muted);margin-bottom:.6rem}
+.ars-row{animation:ars-in .5s both;animation-delay:var(--d,0ms)}
+.ars-why,.ars-test{margin:.35rem 0 0;font-size:.92rem}
+.ars-why{color:var(--muted)}
+.ars-act{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+@keyframes ars-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ars-bar i{transition:none}.ars-row{animation:none}.ars-q{transition:none}.ars-q:hover{transform:none}}
