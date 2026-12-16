@@ -441,6 +441,11 @@ html.js .binder:not(.in) .was::after,html.js .binder:not(.in) .save-bar i{transf
 .card.cta h3 small{margin-left:.4rem;font:500 .78rem var(--f-mono);color:var(--green-d);border:1px solid var(--green);border-radius:3px;padding:.15rem .4rem;vertical-align:middle;white-space:nowrap}
 .card.cta p{margin:0 0 1rem;color:var(--muted)}
 .card.cta .btn{justify-self:start}
+.card.cta .bundle-up{margin:1.1rem 0 0;padding:.8rem 0 0;border-top:1.5px dashed var(--rule);color:var(--text);font-size:.93rem}
+.card.cta .bundle-up .tk{display:inline-block;margin:0 .6rem .3rem 0;padding:.2rem .5rem;border-radius:3px;background:var(--green);color:#fff;letter-spacing:.12em;animation:bundlePulse 2.8s var(--settle) infinite}
+.card.cta .bundle-up a{font-weight:600}
+@keyframes bundlePulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--green) 55%,transparent)}50%{box-shadow:0 0 0 7px transparent}}
+@media (prefers-reduced-motion:reduce){.card.cta .bundle-up .tk{animation:none}}
 @media (max-width:560px){.card.cta{grid-template-columns:1fr}.card.cta::before{display:none}.card.cta>*{grid-column:1}}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
 .grid .card{margin:0}
