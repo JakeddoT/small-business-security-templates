@@ -122,4 +122,4 @@ Site: https://cyberchecklists.com/
 
 ## About
 
-Written by William Todd, IT support and cybersecurity engineer. General information, not legal, insurance or compliance advice. The author sells editable templates on Gumroad: https://toddler644.gumroad.com/
+Written by William Todd, IT support and cybersecurity engineer. General information, not legal, insurance or compliance advice. The author sells editable templates on Gumroad: https://williamddot.gumroad.com/
