@@ -2,8 +2,8 @@ https://cyberchecklists.com/about.html
 https://cyberchecklists.com/acceptable-use-policy-template.html
 https://cyberchecklists.com/account-and-email-security-guides.html
 https://cyberchecklists.com/ai-app-risk-assessment.html
-https://cyberchecklists.com/ai-security-guides.html
 https://cyberchecklists.com/ai-pentest-checklist.html
+https://cyberchecklists.com/ai-security-guides.html
 https://cyberchecklists.com/backup-restore-test-checklist.html
 https://cyberchecklists.com/boss-gift-card-scam-email-employees.html
 https://cyberchecklists.com/business-social-media-account-hacked-what-to-do.html
@@ -49,6 +49,7 @@ https://cyberchecklists.com/industries.html
 https://cyberchecklists.com/is-remote-desktop-exposed-to-internet.html
 https://cyberchecklists.com/it-asset-inventory-template-small-business.html
 https://cyberchecklists.com/law-firm-cybersecurity-checklist-small-firms.html
+https://cyberchecklists.com/licenses.html
 https://cyberchecklists.com/local-admin-rights-laps-small-business.html
 https://cyberchecklists.com/lost-company-laptop-what-to-do.html
 https://cyberchecklists.com/managed-it-sla-template.html
@@ -74,6 +75,7 @@ https://cyberchecklists.com/payroll-direct-deposit-change-scam.html
 https://cyberchecklists.com/pci-compliance-checklist-small-business.html
 https://cyberchecklists.com/phishing-quiz-spot-the-scam.html
 https://cyberchecklists.com/phishing-red-flags-poster.html
+https://cyberchecklists.com/privacy.html
 https://cyberchecklists.com/prompt-injection-test-payloads.html
 https://cyberchecklists.com/qr-code-phishing-quishing-small-business.html
 https://cyberchecklists.com/ransomware-attack-what-to-do-small-business.html
@@ -106,5 +108,3 @@ https://cyberchecklists.com/windows-11-upgrade-checklist-small-business.html
 https://cyberchecklists.com/windows-security-audit-powershell.html
 https://cyberchecklists.com/wisp-annual-review-checklist-tax-preparers.html
 https://cyberchecklists.com/wisp-template-tax-preparers.html
-https://cyberchecklists.com/licenses.html
-https://cyberchecklists.com/privacy.html
