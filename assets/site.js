@@ -159,7 +159,7 @@
         $("b", barEl).textContent = n;
         $(".ck-meter", barEl).style.setProperty("--pct", (n / boxes.length * 100) + "%");
         var st = $(".stamp", barEl);
-        if (n === boxes.length && !st) { st = el("span", "stamp", "Verified"); barEl.appendChild(st); if (!fresh) st.style.animation = "none"; }
+        if (n === boxes.length && !st) { st = el("span", "stamp", "Complete"); barEl.appendChild(st); if (!fresh) st.style.animation = "none"; }
         if (n !== boxes.length && st) st.remove();
       }
       $("[data-r]", barEl).addEventListener("click", function () { boxes.forEach(function (b, i) { b.checked = false; items[i].row.classList.remove("is-done"); }); update(); });
