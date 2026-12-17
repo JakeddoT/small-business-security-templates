@@ -109,3 +109,5 @@ https://cyberchecklists.com/windows-11-upgrade-checklist-small-business.html
 https://cyberchecklists.com/windows-security-audit-powershell.html
 https://cyberchecklists.com/wisp-annual-review-checklist-tax-preparers.html
 https://cyberchecklists.com/wisp-template-tax-preparers.html
+https://cyberchecklists.com/write-ups.html
+https://cyberchecklists.com/building-a-vulnerable-llm-app.html
