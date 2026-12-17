@@ -385,6 +385,29 @@
     try { var u = new URL(a.href); u.searchParams.set("wanted", "true"); a.href = u.toString(); } catch (e) {}
   });
 
+  /* ---------------------------------------------------------- sales attribution (UTM)
+     Gumroad auto-creates a UTM link for any product or profile URL that carries utm_source, utm_medium
+     and utm_campaign, and credits a sale made within 7 days to it (Analytics > Links). Campaign = this
+     page, medium = "cpc" when the visit started from a Google ad (remembered for the tab session),
+     otherwise "site". No personal data: only the page name and traffic type. */
+  var medium = "site";
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.has("gclid") || q.has("gad_source") || q.has("gbraid") || q.has("wbraid") || q.get("utm_medium") === "cpc") sessionStorage.setItem("cc-cpc", "1");
+    if (sessionStorage.getItem("cc-cpc")) medium = "cpc";
+  } catch (e) {}
+  var campaign = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "") || "index";
+  $$('a[href*="gumroad.com"]').forEach(function (a) {
+    try {
+      var u = new URL(a.href);
+      if (!/(^|\.)gumroad\.com$/.test(u.hostname) || u.hostname === "gumroad.com" || u.searchParams.has("utm_source")) return;
+      u.searchParams.set("utm_source", "cyberchecklists");
+      u.searchParams.set("utm_medium", medium);
+      u.searchParams.set("utm_campaign", campaign);
+      a.href = u.toString();
+    } catch (e) {}
+  });
+
   /* ---------------------------------------------------------- Cloudflare Web Analytics
      Cookieless page-view counts (no consent banner needed). Only on the live domain, so local
      previews don't count as visits. The token is public by design (it ships in every page). */
