@@ -366,7 +366,7 @@ html.js .binder:not(.in) .was::after,html.js .binder:not(.in) .save-bar i{transf
 @keyframes sweep{from{transform:translateY(0);opacity:1}to{transform:translateY(var(--hh,360px));opacity:0}}
 .hero-in{max-width:var(--wrap);margin:0 auto;display:grid;grid-template-columns:1fr 220px;gap:3rem;align-items:center}
 .crumbs{font:500 .74rem/1.5 var(--f-mono);letter-spacing:.05em;color:#8E99AA}
-.crumbs a{color:#C4B5FD;text-decoration:none}
+.crumbs a{color:#C4B5FD;text-decoration:underline;text-decoration-color:rgba(196,181,253,.45);text-underline-offset:.2em}
 .crumbs a:hover{color:#fff}
 .crumbs .sep{color:#4B5668;margin:0 .2rem}
 .page-hero h1{color:#F4F1EA;font-size:clamp(1.95rem,4.2vw,3.15rem);max-width:24ch;margin:.7rem 0 .8rem}
