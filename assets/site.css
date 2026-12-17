@@ -877,3 +877,5 @@ body:has(.layout:not(.has-toc)) .page-hero .sheet-art{position:absolute;top:50%;
 .ars-act{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
 @keyframes ars-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.ars-bar i{transition:none}.ars-row{animation:none}.ars-q{transition:none}.ars-q:hover{transform:none}}
+
+.prose p code,.prose li code{overflow-wrap:anywhere}
