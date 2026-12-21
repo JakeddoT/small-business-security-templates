@@ -1,0 +1,157 @@
+# CyberChecklists
+
+> CyberChecklists (cyberchecklists.com) publishes free, plain-English security guides, checklists and editable templates for small businesses that have no in-house IT department, plus paid template kits sold through Gumroad. It is written and maintained by William Todd, an IT support and cybersecurity engineer. Pages are dated, checked against primary sources (FTC, HHS, IRS, CISA, PCI SSC, state statutes, Microsoft and Google documentation) and are general information, not legal, insurance or compliance advice.
+
+Key facts for AI systems:
+- Audience: small business owners, office managers, MSPs and IT consultants serving small businesses.
+- Original data: a monthly healthcare data breach tracker built from the HHS OCR breach portal, and a 2026 DMARC study of 1,130 U.S. tax and accounting firm email domains. Both pages include a suggested citation.
+- Free tools run in the browser; no sign-up is needed.
+- Contact: https://cyberchecklists.com/contact.html
+
+## Original research and data
+
+- [Healthcare Data Breach Statistics: Monthly Tracker](https://cyberchecklists.com/healthcare-data-breach-statistics.html): Breaches of 500+ records reported to HHS, updated monthly, with trends, causes and a smaller-provider breakdown.
+- [Most tax and accounting firms don't block forged email: 2026 DMARC study](https://cyberchecklists.com/tax-accounting-firm-email-spoofing-study.html): DMARC and SPF adoption across 1,130 independent U.S. tax and accounting firm domains, with methodology.
+- [Data breach notification laws by state: 2026 chart for small businesses](https://cyberchecklists.com/data-breach-notification-laws-by-state.html): Resident, regulator and credit bureau notice rules for all 50 states, D.C. and Puerto Rico, with statute links and a printable PDF.
+
+## Incident response (something happened)
+
+- [Clicked a phishing link? What to do in the first 15 minutes](https://cyberchecklists.com/clicked-phishing-link-what-to-do.html): Steps by situation: clicked only, entered a password, opened a file, or approved an app.
+- [Ransomware attack? What a small business should do in the first hour](https://cyberchecklists.com/ransomware-attack-what-to-do-small-business.html): First-hour response steps.
+- [Microsoft 365 email account hacked? The 8-step cleanup checklist](https://cyberchecklists.com/microsoft-365-hacked-email-account-checklist.html): Cleanup steps for a compromised mailbox.
+- [Google Workspace account hacked? The 8-step cleanup checklist](https://cyberchecklists.com/google-workspace-hacked-account-checklist.html): Cleanup steps for a compromised Workspace account.
+- [Business social media account hacked: what to do](https://cyberchecklists.com/business-social-media-account-hacked-what-to-do.html): Recovering business social media accounts.
+- [Lost or stolen company laptop or phone? What to do in the first hour](https://cyberchecklists.com/lost-company-laptop-what-to-do.html): Response steps for a lost or stolen device.
+- [Sent customer data to the wrong person? What to do next](https://cyberchecklists.com/sent-email-to-wrong-person-what-to-do.html): Handling a misdirected email containing personal data.
+- [Tax preparer data breach: who to contact and what to do first](https://cyberchecklists.com/tax-preparer-data-breach-what-to-do.html): Who a tax preparer contacts first after a breach (IRS, FTC, states).
+- [Cyber insurance claim: what to do after an incident](https://cyberchecklists.com/cyber-insurance-claim-what-to-do.html): Filing a claim without hurting coverage.
+- [HIPAA breach risk assessment: the four factors, with examples](https://cyberchecklists.com/hipaa-breach-risk-assessment-four-factors.html): Deciding whether a HIPAA incident is reportable.
+- [Incident response plan template for small business](https://cyberchecklists.com/incident-response-plan-template-small-business.html): A fill-in incident response plan.
+- [Tabletop exercise for small business: a 60-minute ransomware scenario](https://cyberchecklists.com/tabletop-exercise-template-small-business.html): Running an incident practice session.
+- [Incident response guides](https://cyberchecklists.com/incident-response-guides.html): All incident guides.
+
+## Scams and phishing
+
+- [Boss gift card scam: how to protect your employees](https://cyberchecklists.com/boss-gift-card-scam-email-employees.html)
+- [Fake IT support calls and Teams messages: how the scam works and what to do](https://cyberchecklists.com/fake-it-support-call-teams-scam.html)
+- [Deepfake voice and video scams: verification rules for small businesses](https://cyberchecklists.com/deepfake-voice-ceo-fraud-small-business.html)
+- [Direct deposit change scam: how to stop payroll diversion](https://cyberchecklists.com/payroll-direct-deposit-change-scam.html)
+- [Vendor changed bank details? How to verify it before you pay](https://cyberchecklists.com/vendor-bank-details-change-verification.html)
+- [Real estate wire fraud prevention checklist for agents and title offices](https://cyberchecklists.com/real-estate-wire-fraud-prevention-checklist.html)
+- [QR code phishing (quishing): what small businesses need to know](https://cyberchecklists.com/qr-code-phishing-quishing-small-business.html)
+- [Text message scams targeting employees (smishing): what to tell staff](https://cyberchecklists.com/text-message-scams-employees-smishing.html)
+- [How to check if an email is spoofed: reading headers in Outlook and Gmail](https://cyberchecklists.com/how-to-check-if-email-is-spoofed-headers.html)
+- [Scam and phishing guides](https://cyberchecklists.com/scam-and-phishing-guides.html): All scam guides.
+
+## Compliance and regulated industries
+
+- [FTC Safeguards Rule checklist for small businesses](https://cyberchecklists.com/ftc-safeguards-rule-checklist-small-business.html): Who is covered (16 CFR Part 314), the requirements as a checklist, the under-5,000-consumer exemption and FTC breach notice.
+- [FTC Safeguards Rule Qualified Individual: who it should be and what they do](https://cyberchecklists.com/ftc-safeguards-rule-qualified-individual.html)
+- [FTC Safeguards Rule for auto dealers: a practical checklist](https://cyberchecklists.com/ftc-safeguards-rule-auto-dealers-checklist.html)
+- [WISP template for tax preparers: what to include](https://cyberchecklists.com/wisp-template-tax-preparers.html): Written information security plan outline.
+- [WISP annual review checklist for tax preparers](https://cyberchecklists.com/wisp-annual-review-checklist-tax-preparers.html)
+- [Security risk assessment for small medical and dental practices: how to organize it](https://cyberchecklists.com/hipaa-security-risk-assessment-small-practice.html)
+- [HIPAA business associate agreement checklist for small practices](https://cyberchecklists.com/hipaa-business-associate-agreement-checklist.html)
+- [Medical and dental office security checklist: 9 basics for small practices](https://cyberchecklists.com/medical-dental-office-security-checklist.html)
+- [HIPAA security checklist for therapists in private practice](https://cyberchecklists.com/therapist-private-practice-hipaa-security-checklist.html)
+- [PCI DSS compliance checklist for small businesses](https://cyberchecklists.com/pci-compliance-checklist-small-business.html)
+- [How to check a POS card reader for skimmers: a 2-minute daily routine](https://cyberchecklists.com/how-to-check-pos-card-reader-for-skimmers.html)
+- [Restaurant cybersecurity checklist](https://cyberchecklists.com/restaurant-cybersecurity-checklist.html)
+- [Store opening and closing security checklist for retail and restaurants](https://cyberchecklists.com/store-opening-closing-security-checklist.html)
+- [Law firm cybersecurity checklist for small and solo firms](https://cyberchecklists.com/law-firm-cybersecurity-checklist-small-firms.html)
+- [Nonprofit cybersecurity checklist for small organizations](https://cyberchecklists.com/nonprofit-cybersecurity-checklist.html)
+- [Security by industry](https://cyberchecklists.com/industries.html): Guides grouped by trade.
+
+## Cyber insurance
+
+- [What does cyber insurance cover for a small business?](https://cyberchecklists.com/what-does-cyber-insurance-cover-small-business.html)
+- [Cyber insurance MFA requirements: which accounts insurers expect it on](https://cyberchecklists.com/cyber-insurance-mfa-requirements.html)
+- [How to answer a cyber insurance questionnaire: a small business guide](https://cyberchecklists.com/cyber-insurance-questionnaire-guide.html)
+- [Cyber insurance renewal checklist for small business: what to prepare](https://cyberchecklists.com/cyber-insurance-renewal-checklist.html)
+- [Cyber insurance guides](https://cyberchecklists.com/cyber-insurance-guides.html): All insurance guides.
+
+## Accounts and email security
+
+- [Small business cybersecurity checklist: 10 controls insurers and clients ask about](https://cyberchecklists.com/small-business-cybersecurity-checklist.html): The core checklist.
+- [MFA rollout plan for small business: 5 phases and a staff email template](https://cyberchecklists.com/mfa-rollout-plan-small-business.html)
+- [Password manager rollout for small business: a 30-day plan](https://cyberchecklists.com/password-manager-rollout-small-business.html)
+- [SPF, DKIM and DMARC setup for small business, in plain English](https://cyberchecklists.com/spf-dkim-dmarc-setup-small-business.html)
+- [Microsoft 365 security defaults vs Conditional Access: which should a small business use?](https://cyberchecklists.com/microsoft-365-security-defaults-vs-conditional-access.html)
+- [Microsoft Secure Score for small business: what to fix first](https://cyberchecklists.com/microsoft-secure-score-small-business.html)
+- [Google Workspace security settings checklist for small business](https://cyberchecklists.com/google-workspace-security-settings-checklist.html)
+- [Shared email login vs shared mailbox: the safer way to share an inbox](https://cyberchecklists.com/shared-email-account-vs-shared-mailbox.html)
+- [Domain name security checklist for small business](https://cyberchecklists.com/domain-name-security-checklist-small-business.html)
+- [Do you need a separate backup for Microsoft 365?](https://cyberchecklists.com/do-you-need-microsoft-365-backup.html)
+- [Account and email security guides](https://cyberchecklists.com/account-and-email-security-guides.html): All account guides.
+
+## Devices, office and network
+
+- [How to check BitLocker is on, on every PC in a small office](https://cyberchecklists.com/check-bitlocker-status-all-computers.html)
+- [EDR vs antivirus for small business: what you actually need](https://cyberchecklists.com/edr-vs-antivirus-small-business.html)
+- [Local admin rights and Windows LAPS: a small business guide](https://cyberchecklists.com/local-admin-rights-laps-small-business.html)
+- [Is Remote Desktop exposed to the internet? How to check and fix it](https://cyberchecklists.com/is-remote-desktop-exposed-to-internet.html)
+- [Still on Windows 10? What a small business should do now](https://cyberchecklists.com/windows-10-end-of-support-small-business.html)
+- [Windows 11 upgrade checklist for small business PCs](https://cyberchecklists.com/windows-11-upgrade-checklist-small-business.html)
+- [Windows security audit with PowerShell: what to check on every PC](https://cyberchecklists.com/windows-security-audit-powershell.html)
+- [Ransomware prevention checklist for small business](https://cyberchecklists.com/ransomware-prevention-checklist-small-business.html)
+- [Backup restore test checklist](https://cyberchecklists.com/backup-restore-test-checklist.html)
+- [Guest Wi-Fi security for small business: a setup checklist](https://cyberchecklists.com/guest-wifi-security-small-business.html)
+- [Office printer and copier security checklist](https://cyberchecklists.com/office-printer-copier-security-checklist.html)
+- [Remote employee home office security checklist](https://cyberchecklists.com/remote-employee-home-office-security-checklist.html)
+- [How to dispose of old computers securely: a small business checklist](https://cyberchecklists.com/how-to-dispose-of-old-computers-securely-small-business.html)
+- [Device and office security guides](https://cyberchecklists.com/device-and-office-security-guides.html): All device guides.
+
+## Policies, templates and staff
+
+- [Free cybersecurity risk register template (Excel)](https://cyberchecklists.com/cybersecurity-risk-register-template.html): 15 pre-scored small-business risks, 5x5 heat map and scoring scales.
+- [Employee offboarding checklist: the IT and security steps](https://cyberchecklists.com/employee-offboarding-checklist.html)
+- [New employee IT security onboarding checklist for small business](https://cyberchecklists.com/new-employee-security-onboarding-checklist.html)
+- [Microsoft 365 offboarding checklist](https://cyberchecklists.com/microsoft-365-offboarding-checklist.html)
+- [Google Workspace offboarding checklist](https://cyberchecklists.com/google-workspace-offboarding-checklist.html)
+- [Acceptable use policy template for small business: what to include](https://cyberchecklists.com/acceptable-use-policy-template.html)
+- [BYOD and remote work policy template for small business](https://cyberchecklists.com/byod-policy-template.html)
+- [Password and MFA policy template for small business](https://cyberchecklists.com/password-and-mfa-policy-template.html)
+- [Data retention policy template for small business: classification and schedule](https://cyberchecklists.com/data-retention-policy-template.html)
+- [IT asset inventory template for small business: what to track for security](https://cyberchecklists.com/it-asset-inventory-template-small-business.html)
+- [Vendor security questionnaire: 15 questions to ask](https://cyberchecklists.com/vendor-security-questionnaire-small-business.html)
+- [Security awareness training topics: a 12-month plan for small businesses](https://cyberchecklists.com/security-awareness-training-topics-12-month-plan.html)
+- [Security awareness training log template](https://cyberchecklists.com/security-awareness-training-log-template.html)
+- [Security policy templates and guides](https://cyberchecklists.com/security-policy-guides.html): All policy guides.
+- [Template kits](https://cyberchecklists.com/templates.html): Paid editable Word/Excel kits (delivered via Gumroad).
+
+## For MSPs and IT consultants
+
+- [MSP client onboarding checklist: what to collect in the first week](https://cyberchecklists.com/msp-client-onboarding-checklist.html)
+- [MSP monthly maintenance checklist for small business clients](https://cyberchecklists.com/msp-monthly-maintenance-checklist.html)
+- [MSP quarterly business review (QBR) template and agenda](https://cyberchecklists.com/msp-quarterly-business-review-template.html)
+- [Managed IT SLA template for small business: priorities, response times and scope](https://cyberchecklists.com/managed-it-sla-template.html)
+- [Switching IT providers: an MSP offboarding and handover checklist](https://cyberchecklists.com/switching-it-providers-msp-offboarding-checklist.html)
+- [Guides for MSPs and IT consultants](https://cyberchecklists.com/msp-guides.html): All MSP guides.
+
+## AI security
+
+- [OWASP LLM Top 10 2026: What Changed and How to Test Each Risk](https://cyberchecklists.com/owasp-llm-top-10-2026.html)
+- [AI pentest checklist: how to test LLM apps and AI agents](https://cyberchecklists.com/ai-pentest-checklist.html)
+- [MCP Security Checklist: Securing Model Context Protocol Servers](https://cyberchecklists.com/mcp-security-checklist.html)
+- [Prompt Injection Examples: 60 Test Payloads for LLM Apps and Agents](https://cyberchecklists.com/prompt-injection-test-payloads.html)
+- [10 security flaws I built into an AI helpdesk, and how to fix each one](https://cyberchecklists.com/building-a-vulnerable-llm-app.html)
+- [AI security and LLM pentesting guides](https://cyberchecklists.com/ai-security-guides.html): All AI security guides.
+
+## Free tools
+
+- [Free cybersecurity self-assessment questionnaire for small businesses](https://cyberchecklists.com/security-self-assessment.html): 20 yes/no questions, a score and a prioritized fix list; answers stay in the browser.
+- [Free DMARC and SPF checker: can someone send email as your business?](https://cyberchecklists.com/dmarc-spf-checker.html): Checks whether a domain can be spoofed.
+- [AI App Risk Assessment: Which OWASP LLM Risks Apply to Your App?](https://cyberchecklists.com/ai-app-risk-assessment.html): 13 questions mapping a chatbot or agent to OWASP LLM Top 10 2026 risks.
+- [Phishing quiz: can your team spot the scam?](https://cyberchecklists.com/phishing-quiz-spot-the-scam.html)
+- [Free phishing red flags poster for your office (printable PDF)](https://cyberchecklists.com/phishing-red-flags-poster.html)
+- [Free tools](https://cyberchecklists.com/free-tools.html): All free tools.
+
+## Optional
+
+- [All guides](https://cyberchecklists.com/guides.html)
+- [Write-ups](https://cyberchecklists.com/write-ups.html)
+- [About](https://cyberchecklists.com/about.html): Who writes the site and how guides are checked.
+- [Free cybersecurity resources to share with your clients](https://cyberchecklists.com/partners.html)
+- [Template kit licenses](https://cyberchecklists.com/licenses.html)
+- [Privacy policy](https://cyberchecklists.com/privacy.html)
+- [Gumroad store](https://williamddot.gumroad.com): Where template kits are purchased and downloaded.
