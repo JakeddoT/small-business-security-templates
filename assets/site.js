@@ -436,6 +436,9 @@
       var host = "";
       try { host = new URL(a.href, location.href).hostname; } catch (err) { return; }
       if (!/(^|\.)gumroad\.com$/.test(host)) return;
+      /* count paid-kit clicks only: skip the bare store link and the free checklist */
+      var code = (new URL(a.href, location.href).pathname.match(/^\/l\/([^\/?#]+)/) || [])[1];
+      if (!code || code === "dkgifm") return;
       w.gtag("event", "conversion", { send_to: AW_CONV, value: 1.0, currency: "USD", transport_type: "beacon" });
     }, true);
   }
