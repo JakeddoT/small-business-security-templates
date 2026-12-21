@@ -376,13 +376,30 @@
     });
   });
 
-  /* ---------------------------------------------------------- Gumroad: buy buttons go straight to checkout
-     ?wanted=true makes Gumroad skip the product page (this page already describes the kit) and open
-     checkout. Free / pay-what-you-want products ignore it and show their page as before. Without JS
-     the links still go to the product page. Opt a link out with data-product-page. */
+  /* ---------------------------------------------------------- Gumroad: where buy buttons go
+     Buttons open the Gumroad product page (file list, description, refund terms), so a visitor sees
+     what is in a kit before being asked to pay. Only pages that already show the kit in full
+     (preview images in .kit-prev) send their buttons straight to checkout with ?wanted=true.
+     Free / pay-what-you-want products ignore it. Opt a link out with data-product-page. */
+  var fullBox = !!$(".kit-prev");
+  var GUARANTEE = "30-day money-back guarantee";
   $$('a[href*="gumroad.com/l/"]').forEach(function (a) {
-    if (a.hasAttribute("data-product-page")) return;
-    try { var u = new URL(a.href); u.searchParams.set("wanted", "true"); a.href = u.toString(); } catch (e) {}
+    var free = /\/l\/dkgifm(\/|\?|#|$)/.test(a.href);
+    var isBtn = a.classList.contains("btn") || a.classList.contains("nav-cta");
+    if (fullBox && isBtn && !a.hasAttribute("data-product-page")) {
+      try { var u = new URL(a.href); u.searchParams.set("wanted", "true"); a.href = u.toString(); } catch (e) {}
+    } else if (isBtn && !free) {
+      var t = (a.textContent || "").trim();
+      if (/^Get the (templates?|bundle|WISP kit)$/i.test(t)) a.textContent = "See what\u2019s inside";
+    }
+    /* one guarantee line under each paid buy button in a product card */
+    var box = a.closest(".card.cta, .doc-buy, .ko-buy, .hero-buy");
+    if (box && isBtn && !free && !box.querySelector(".gtee")) {
+      var g = d.createElement("span");
+      g.className = "gtee"; g.textContent = GUARANTEE;
+      g.style.cssText = "display:block;margin-top:.5rem;font-size:.8rem;opacity:.8";
+      a.insertAdjacentElement("afterend", g);
+    }
   });
 
   /* ---------------------------------------------------------- sales attribution (UTM)
@@ -404,6 +421,11 @@
       u.searchParams.set("utm_source", "cyberchecklists");
       u.searchParams.set("utm_medium", medium);
       u.searchParams.set("utm_campaign", campaign);
+      /* which button on the page: nav, hero, strip, card, bundle, catalog, footer or inline */
+      var spot = a.closest(".hdr") ? "nav" : a.closest(".hero-buy, .ko-buy") ? "hero" : a.closest(".kit-strip") ? "strip"
+        : a.closest(".bundle-up") ? "bundle" : a.closest(".card.cta, .kit-prev") ? "card" : a.closest(".doc-buy, .kit-line") ? "catalog"
+        : a.closest("footer, .ft-h") ? "footer" : "inline";
+      u.searchParams.set("utm_content", spot);
       a.href = u.toString();
     } catch (e) {}
   });
