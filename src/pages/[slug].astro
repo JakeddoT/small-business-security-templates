@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+
+const heads = import.meta.glob('../raw/*.head.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const mains = import.meta.glob('../raw/*.main.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const SKIP = new Set(['index']); // pages with their own .astro file
+
+export function getStaticPaths() {
+  const files = import.meta.glob('../raw/*.main.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+  return Object.keys(files)
+    .map((p) => p.match(/([^/]+)\.main\.html$/)![1])
+    .filter((slug) => slug !== 'index')
+    .map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const head = heads[`../raw/${slug}.head.html`];
+const main = mains[`../raw/${slug}.main.html`];
+---
+<Base head={head}><Fragment set:html={main} /></Base>

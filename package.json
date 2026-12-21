@@ -1,0 +1,14 @@
+{
+  "name": "cyberchecklists",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "theme": "python scripts/make-theme.py",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^7.5.2"
+  }
+}

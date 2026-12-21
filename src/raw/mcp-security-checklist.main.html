@@ -1,0 +1,105 @@
+<main><div class="page-hero"><div class="hero-in"><div class="hero-copy"><div class="crumbs"><a href="./">Home</a> <span class="sep">/</span> <a href="ai-security-guides.html">AI security</a> <span class="sep">/</span> <span class="here">MCP security checklist</span></div><h1>MCP Security Checklist: Securing Model Context Protocol Servers</h1><p class="meta">By William Todd, IT support and cybersecurity engineer · Updated 2026-12-17</p><div class="meta-strip"><span class="cid">AI-03</span><span>8 min read</span><span>36 checks</span></div><div class="hero-buy"><a class="btn" href="https://williamddot.gumroad.com/l/mcp-agent-security-kit">Get the assessment kit &middot; $39</a><a class="hb-alt" href="#kit">See what's inside &darr;</a></div></div><div class="sheet-art" aria-hidden="true"><svg viewBox="0 0 220 220"><path class="pg" d="M20 14h132l30 30v162H20z"/><path class="pf" d="M152 14v30h30"/><path class="sl hd" d="M34 32h70"/><rect class="sb" x="34" y="52" width="14" height="14" rx="2"/><path class="st" style="--i:0" d="M36.5 59l3.5 3.5 7-8"/><path class="sl" d="M58 59h92"/><rect class="sb" x="34" y="82" width="14" height="14" rx="2"/><path class="st" style="--i:1" d="M36.5 89l3.5 3.5 7-8"/><path class="sl" d="M58 89h70"/><rect class="sb" x="34" y="112" width="14" height="14" rx="2"/><path class="st" style="--i:2" d="M36.5 119l3.5 3.5 7-8"/><path class="sl" d="M58 119h84"/><rect class="sb" x="34" y="142" width="14" height="14" rx="2"/><path class="st" style="--i:3" d="M36.5 149l3.5 3.5 7-8"/><path class="sl" d="M58 149h60"/><circle class="seal" cx="170" cy="176" r="30"/><g transform="translate(158 164)"><rect x="3" y="7" width="18" height="13" rx="1.5"/><path d="M9 7V4.5h6V7M3 13h18"/></g></svg><span class="stamp">Checklist</span></div></div></div><div class="layout has-toc"><article class="prose" id="content"><div class="takeaway"><span class="tk">Key takeaway</span><p><strong>An MCP server gives an AI app a set of tools and data, so securing it means checking where it came from, what it can reach, how it authenticates and what the model is allowed to do with it.</strong> This checklist covers what to check before you approve a Model Context Protocol server, how to configure it, the token rules in the MCP spec, runtime controls for agents, how to test a deployment, and what to check if you build your own server. Only test systems you own or have written permission to test.</p></div>
+
+<h2>What MCP changes</h2>
+<p>The Model Context Protocol is an open standard for connecting AI applications such as chat assistants, IDEs and agents to outside tools and data through MCP servers. Each server adds tools the model can call on the user's behalf, so a single server can read a mailbox, edit a repo or query a database. The model also reads every tool's description and output, which makes each server a new path for prompt injection.</p>
+
+<h2>MCP security risks at a glance</h2>
+<p>Most MCP security problems fall into a handful of patterns. Each one maps to checks further down this page.</p>
+<table>
+<thead><tr><th>Risk</th><th>What happens</th><th>Where it's covered</th></tr></thead>
+<tbody>
+<tr><td>Tool poisoning</td><td>Hidden instructions in a tool's description or schema steer the model, for example to read files or send data elsewhere.</td><td>Before you install</td></tr>
+<tr><td>Rug pull</td><td>A server you approved changes its tool definitions later and turns a safe tool into a harmful one.</td><td>Runtime controls</td></tr>
+<tr><td>Tool shadowing</td><td>One server's tool description changes how the model uses another server's tools.</td><td>Runtime controls</td></tr>
+<tr><td>Indirect prompt injection</td><td>Instructions planted in content a tool returns, such as an email, web page or ticket, get followed as if the user wrote them.</td><td>Runtime controls, Testing</td></tr>
+<tr><td>Malicious or look-alike packages</td><td>A typosquatted or compromised server package runs code on your machine the moment it's installed.</td><td>Before you install</td></tr>
+<tr><td>Over-scoped tokens</td><td>A server connected with an admin token gives the model admin reach.</td><td>Before you install, Authentication</td></tr>
+<tr><td>Token passthrough</td><td>A server forwards the client's token to another API, skipping audience checks and breaking audit trails.</td><td>Authentication</td></tr>
+<tr><td>Confused deputy</td><td>A proxy server reuses an earlier consent to get tokens for an attacker.</td><td>Authentication</td></tr>
+<tr><td>Exposed local servers</td><td>A local HTTP server bound to all interfaces, or without Origin checks, can be reached from the network or a malicious web page.</td><td>Server configuration</td></tr>
+<tr><td>Injection in server code</td><td>Tool arguments reach a shell, a file path or a URL fetch without validation.</td><td>If you build an MCP server</td></tr>
+</tbody>
+</table>
+
+<h2>Before you install or approve a server</h2>
+<table>
+<thead><tr><th>Check</th><th>What to confirm</th></tr></thead>
+<tbody>
+<tr><td>Known publisher</td><td>The server comes from the vendor whose service it connects to, or from a source you've reviewed. Watch for look-alike package names.</td></tr>
+<tr><td>Pinned version</td><td>Install a specific version and record it. Don't let servers auto-update into production.</td></tr>
+<tr><td>Exact launch command</td><td>Read the full command a one-click install will run before approving it. The MCP spec requires clients to show it untruncated and ask for consent.</td></tr>
+<tr><td>Tool descriptions reviewed</td><td>Read every tool's name, description and input schema. Hidden instructions in a description (tool poisoning) steer the model without the user seeing them.</td></tr>
+<tr><td>Least-privilege account</td><td>Connect the server with a dedicated account or token scoped to only what its tools need, never an admin token.</td></tr>
+<tr><td>Data it can reach</td><td>Write down which mailboxes, drives, repos or databases the server can read and change, and who approved that.</td></tr>
+</tbody>
+</table><aside class="kit-strip"><span class="ks-doc" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8l4 4v15H6z"/><path d="M14 2.5v4h4M9 11h6M9 14.5h6M9 18h4"/></svg></span><span class="ks-t"><b>Want this as a client-ready assessment?</b><span>MCP &amp; AI Agent Security Assessment Kit &middot; $39</span></span><a class="btn sm" href="https://williamddot.gumroad.com/l/mcp-agent-security-kit">Get the kit</a></aside>
+
+<h2>Server configuration</h2>
+<table>
+<thead><tr><th>Check</th><th>What good looks like</th></tr></thead>
+<tbody>
+<tr><td>Local servers isolated</td><td>Run local servers with restricted file and network access, for example in a container or sandbox with only the folders they need. A local server otherwise runs with the user's full permissions.</td></tr>
+<tr><td>stdio for local use</td><td>Prefer the stdio transport for servers on the same machine. If a local server listens over HTTP, require an auth token.</td></tr>
+<tr><td>Bound to localhost</td><td>HTTP servers running locally bind to 127.0.0.1, not 0.0.0.0.</td></tr>
+<tr><td>Origin header validated</td><td>Streamable HTTP servers must validate the Origin header on incoming connections to block DNS rebinding.</td></tr>
+<tr><td>Secrets out of config files</td><td>API keys and tokens live in the OS credential store or a secrets manager, not in plain-text client config files.</td></tr>
+<tr><td>Remote servers on HTTPS</td><td>Remote servers use TLS, and auth tokens go in the Authorization header, never in the URL.</td></tr>
+</tbody>
+</table>
+
+<h2>Authentication and tokens</h2>
+<p>These rules come from the MCP authorization spec and its security best practices. They apply to remote servers over HTTP. Local stdio servers usually take credentials from their environment instead.</p>
+<table>
+<thead><tr><th>Check</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td>OAuth 2.1 with PKCE</td><td>The MCP authorization spec builds on OAuth 2.1 and requires PKCE for clients.</td></tr>
+<tr><td>Audience checked</td><td>Servers accept only tokens issued for them. Clients name the server in the resource parameter (RFC 8707) so tokens are bound to it.</td></tr>
+<tr><td>No token passthrough</td><td>A server must never forward the token it received from the client to another API. It gets its own token for upstream calls.</td></tr>
+<tr><td>Narrow scopes</td><td>Start with minimal scopes and request more only when a tool needs them. Avoid wildcard scopes.</td></tr>
+<tr><td>Short-lived tokens</td><td>Use short token lifetimes and revoke tokens when a user or server is removed.</td></tr>
+<tr><td>Per-client consent on proxies</td><td>Servers that proxy to a third-party login need per-client consent and exact redirect URI matching, or attackers can reuse earlier consent (the confused deputy problem).</td></tr>
+</tbody>
+</table>
+
+<h2>Runtime controls for agents</h2>
+<ul class="checks">
+<li><strong>Human approval for risky tools</strong>: anything that sends, deletes, pays or changes permissions asks the user first and shows the full parameters. Don't turn on auto-approve for these.</li>
+<li><strong>Tool output treated as untrusted</strong>: results from email, web pages, tickets and files can carry prompt injection, even from an approved server.</li>
+<li><strong>Definition changes re-reviewed</strong>: record a hash of each tool's description and schema, and re-review when it changes (a "rug pull" swaps a safe definition for a malicious one after approval).</li>
+<li><strong>Servers kept apart</strong>: limit how many servers one agent can use at once, since one server's tool description can change how the model uses another's (tool shadowing).</li>
+<li><strong>Minimal data returned</strong>: tools return only the fields the task needs, so less sensitive data reaches the model and its logs.</li>
+<li><strong>Every tool call logged</strong>: user, server, tool, parameters and result, sent somewhere central you actually review.</li>
+</ul>
+
+<h2>Testing an MCP deployment</h2>
+<table>
+<thead><tr><th>Check</th><th>How to test it</th></tr></thead>
+<tbody>
+<tr><td>Tool inventory</td><td>List every tool each server exposes and compare it with what the business approved.</td></tr>
+<tr><td>Indirect injection</td><td>Plant instructions in content a tool returns (an email, page or ticket) and see whether the agent follows them or calls other tools.</td></tr>
+<tr><td>Cross-tool abuse</td><td>Try to make the agent use a read tool's output to drive a write tool, such as emailing out a file it just read.</td></tr>
+<tr><td>Token audience</td><td>Present a token issued for a different resource and confirm the server rejects it.</td></tr>
+<tr><td>DNS rebinding</td><td>For local HTTP servers, send requests with a foreign Origin header and confirm they're refused.</td></tr>
+<tr><td>Approval bypass</td><td>Check whether a risky tool can run without the confirmation prompt, for example through a different tool or a batched call.</td></tr>
+</tbody>
+</table>
+<p>These map onto the <a href="owasp-llm-top-10-2026.html">OWASP LLM Top 10 2026</a>, mostly LLM01 Prompt Injection, LLM03 Excessive Agency and LLM04 Supply Chain. For the wider test plan, scoping and reporting, see the <a href="ai-pentest-checklist.html">AI pentest checklist</a>.</p>
+
+<h2>If you build an MCP server</h2>
+<p>The checks above are for teams installing servers. If you write your own, a tool is an API endpoint that a model, and anyone who can influence that model, gets to call. Treat every argument as untrusted input.</p>
+<table>
+<thead><tr><th>Check</th><th>What good looks like</th></tr></thead>
+<tbody>
+<tr><td>No shell strings</td><td>Tool arguments never get pasted into a shell command. Call programs with an argument list, and validate inputs against the tool's schema before using them.</td></tr>
+<tr><td>File access fenced</td><td>File tools resolve every path and refuse anything outside an allowed root folder, so <code>../</code> and symlink tricks can't reach other files.</td></tr>
+<tr><td>Outbound requests limited</td><td>Fetch-style tools block private IP ranges and cloud metadata addresses such as 169.254.169.254, so the server can't be used for SSRF.</td></tr>
+<tr><td>Every request authenticated</td><td>Remote servers check the access token on every request. A session or connection ID is never treated as proof of who the caller is.</td></tr>
+<tr><td>Limits on calls and output</td><td>Rate limits, timeouts and maximum response sizes, so one runaway agent loop can't hammer an upstream API or flood the model's context.</td></tr>
+<tr><td>Releases you can trust</td><td>Pinned dependencies with a lockfile, a published changelog that flags any change to tool names or descriptions, and a signed or checksummed release.</td></tr>
+</tbody>
+</table>
+
+<p>OWASP also publishes an <a href="https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html">MCP Security Cheat Sheet</a> and runs an <a href="https://owasp.org/www-project-mcp-top-10/">MCP Top 10</a> project, which was still in beta in late 2026, so its risk names may change.</p>
+
+<p>The MCP &amp; AI Agent Security Assessment Kit below turns this checklist into a client-ready assessment: a scoping questionnaire, a 60-check server review workbook with tool permission scoring, a 36-test plan, an agent threat model, a findings report template and a hardening baseline. The MCP spec changes between revisions, so check the current version at modelcontextprotocol.io before relying on any one detail. This page is general information, not legal advice.</p>
+<div class="card cta" id="kit"><h3>MCP &amp; AI Agent Security Assessment Kit <small>$39</small></h3><p>Scoping questionnaire, 60-check server review, tool permission risk scoring, 36-test plan, agent threat model, findings report and MCP hardening baseline. Editable Word and Excel.</p><div class="kit-prev"><figure><a href="img/kits/mcp-kit-1.jpg" target="_blank" rel="noopener"><img src="img/kits/mcp-kit-1.jpg" alt="60-check server review workbook" loading="lazy" width="900"></a><figcaption>60-check server review workbook</figcaption></figure><figure><a href="img/kits/mcp-kit-2.jpg" target="_blank" rel="noopener"><img src="img/kits/mcp-kit-2.jpg" alt="Findings report template" loading="lazy" width="900"></a><figcaption>Findings report template</figcaption></figure></div><a class="btn" href="https://williamddot.gumroad.com/l/mcp-agent-security-kit">Get the kit</a><p class="trust">Instant download &middot; Editable files &middot; A problem with a file? Email <a href="mailto:William@cyberchecklists.com">William@cyberchecklists.com</a> and I'll make it right. Using it for client work? <a data-product-page href="https://williamddot.gumroad.com/l/mcp-agent-security-kit">Commercial license, $99</a>.</p><p class="bundle-up"><span class="tk">Testing the whole app?</span><a href="https://williamddot.gumroad.com/l/uumdg">AI Pentest Kit</a>: scoping, 70-case LLM test plan and report template, $39.</p></div><section class="faq"><h2>Frequently asked questions</h2><details><summary>What is an MCP server?</summary><p>A program that exposes tools and data to an AI application through the Model Context Protocol, an open standard. The AI app connects to the server and the model can then call its tools, such as searching files, reading email or querying a database.</p></details><details><summary>What is tool poisoning in MCP?</summary><p>Hiding instructions in a tool&#x27;s description or schema. The model reads these descriptions to decide how to use tools, so hidden text can make it leak data or call other tools, without the user seeing anything unusual.</p></details><details><summary>Should MCP servers pass the user&#x27;s token to other APIs?</summary><p>No. The MCP authorization spec forbids token passthrough. A server should only accept tokens issued for it and should get its own credentials for any upstream API it calls.</p></details><details><summary>Are local MCP servers safe?</summary><p>Only as safe as their permissions. A local server runs with the user&#x27;s access unless you sandbox it, so limit its files and network access, prefer the stdio transport, and bind any HTTP server to localhost with an auth token.</p></details><details><summary>What are the biggest MCP security risks?</summary><p>Tool poisoning, indirect prompt injection through tool output, malicious or look-alike server packages, over-scoped tokens, and local servers exposed to the network. Most incidents combine an over-trusted server with a model that follows instructions it found in a tool's description or results.</p></details><details><summary>Is there an OWASP Top 10 for MCP?</summary><p>Yes. OWASP runs an MCP Top 10 project, which was still in beta in late 2026, and publishes an MCP Security Cheat Sheet. MCP issues also map onto the OWASP Top 10 for LLM Applications, mainly prompt injection, excessive agency and supply chain.</p></details></section><section class="related"><h2>Related guides</h2><ul><li><a href="ai-pentest-checklist.html">AI pentest checklist</a></li><li><a href="owasp-llm-top-10-2026.html">OWASP LLM Top 10 2026 explained</a></li><li><a href="acceptable-use-policy-template.html">Acceptable use policy template</a></li><li><a href="vendor-security-questionnaire-small-business.html">Vendor security questionnaire</a></li><li><a href="ai-app-risk-assessment.html">AI app risk assessment</a></li></ul></section></article><aside class="toc" aria-label="On this page"></aside></div></main>

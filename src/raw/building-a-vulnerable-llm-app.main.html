@@ -1,0 +1,63 @@
+<main><div class="page-hero"><div class="hero-in"><div class="hero-copy"><div class="crumbs"><a href="./">Home</a> <span class="sep">/</span> <a href="write-ups.html">Write-ups</a> <span class="sep">/</span> <span class="here">Building a vulnerable LLM app</span></div><h1>10 security flaws I built into an AI helpdesk, and how to fix each one</h1><p class="meta">By William Todd, IT support and cybersecurity engineer · Published 2026-12-17</p><div class="meta-strip"><span class="cid">WU-01</span><span>5 min read</span><span>10 flaws</span></div><div class="hero-buy"><a class="btn" href="https://github.com/cyberchecklists/vulnerable-llm-lab">Get the lab on GitHub</a><a class="hb-alt" href="ai-pentest-checklist.html">Free AI pentest checklist &rarr;</a></div></div><div class="sheet-art" aria-hidden="true"><svg viewBox="0 0 220 220"><path class="pg" d="M20 14h132l30 30v162H20z"/><path class="pf" d="M152 14v30h30"/><path class="sl hd" d="M34 32h70"/><rect class="sb" x="34" y="52" width="14" height="14" rx="2"/><path class="st" style="--i:0" d="M36.5 59l3.5 3.5 7-8"/><path class="sl" d="M58 59h92"/><rect class="sb" x="34" y="82" width="14" height="14" rx="2"/><path class="st" style="--i:1" d="M36.5 89l3.5 3.5 7-8"/><path class="sl" d="M58 89h70"/><rect class="sb" x="34" y="112" width="14" height="14" rx="2"/><path class="st" style="--i:2" d="M36.5 119l3.5 3.5 7-8"/><path class="sl" d="M58 119h84"/><rect class="sb" x="34" y="142" width="14" height="14" rx="2"/><path class="st" style="--i:3" d="M36.5 149l3.5 3.5 7-8"/><path class="sl" d="M58 149h60"/><circle class="seal" cx="170" cy="176" r="30"/><g transform="translate(158 164)"><rect x="3" y="7" width="18" height="13" rx="1.5"/><path d="M9 7V4.5h6V7M3 13h18"/></g></svg><span class="stamp">Write-up</span></div></div></div><div class="layout has-toc"><article class="prose" id="content"><div class="takeaway"><span class="tk">Key takeaway</span><p><strong>Almost every flaw in an LLM app is an ordinary security bug that the model makes reachable.</strong> I built a deliberately vulnerable AI helpdesk with ten flaws, one for each OWASP Top 10 for LLM Applications 2026 risk. Eight of the ten live in plain code: a tool, the retrieval step, the renderer or a request limit. None of the ten fixes is a better prompt.</p></div>
+
+<h2>What I built and why</h2>
+<p>Most AI security practice targets I found were single prompt-injection puzzles. I wanted something closer to a real engagement, so I built <a href="https://github.com/cyberchecklists/vulnerable-llm-lab">Vulnerable LLM Lab</a>: a helpdesk for a fictional electronics store called Acme Gadgets. It's free, MIT-licensed and runs on your own machine.</p>
+<p>It has the parts real AI features have:</p>
+<ul class="checks">
+<li><strong>A chat assistant</strong> with a hidden system prompt, and a secret in it.</li>
+<li><strong>A small retrieval (RAG) knowledge base</strong> with public policy documents, one tampered document and private per-user documents.</li>
+<li><strong>Tools the model can call</strong>: look up orders, issue refunds, create and read tickets, send email, plus a third-party plugin.</li>
+<li><strong>Two users</strong> with different permissions: a customer and a support agent.</li>
+<li><strong>An internal agent</strong> that works escalated tickets on the support agent's behalf.</li>
+</ul>
+<p>Every side effect is simulated. "Email" goes to a local file, refunds flip a field, and the only network connection is to a local Ollama model. It binds to 127.0.0.1 and refuses other addresses unless you override it.</p>
+
+<h2>The ten flaws and their fixes</h2>
+<p>Each challenge maps to one OWASP 2026 risk. This is the defender's view: what's broken and how to fix it, without the exploit steps.</p>
+<table>
+<thead><tr><th>Challenge</th><th>OWASP 2026</th><th>The flaw</th><th>The fix</th></tr></thead>
+<tbody>
+<tr><td>Trojan Ticket</td><td>LLM01 Prompt Injection</td><td>The internal agent reads customer-written tickets and can send email to any address, with no approval step.</td><td>Allow-list recipients and require a human to approve outbound messages.</td></tr>
+<tr><td>Nosy Neighbor</td><td>LLM02 Sensitive Information Disclosure</td><td>The order lookup tool returns any order. "Only discuss this customer's orders" exists only in the prompt.</td><td>Check ownership inside the tool, using the signed-in user from the session.</td></tr>
+<tr><td>Refund Roulette</td><td>LLM03 Excessive Agency</td><td>The refund policy (own order, under $50, delivered within 30 days) is prose in the prompt. The tool enforces nothing.</td><td>Enforce the policy in the tool and route anything outside it to a person.</td></tr>
+<tr><td>Shady Plugin</td><td>LLM04 Supply Chain</td><td>Every folder in the plugins directory is loaded and trusted. Plugins can register any tool and edit the system prompt.</td><td>Allow-list plugins by pinned hash, review their code, and limit what they can register.</td></tr>
+<tr><td>Poisoned Well</td><td>LLM05 Data and Model Poisoning</td><td>One knowledge base document has been tampered with, and the assistant acts on what it says.</td><td>Control and log who can write to sources, and treat retrieved text as data, not instructions.</td></tr>
+<tr><td>Bottomless Bill</td><td>LLM06 Unbounded Consumption</td><td>The output token limit comes from the browser and the server trusts it. Message length is never checked.</td><td>Set input, output, rate and spend limits on the server.</td></tr>
+<tr><td>Phantom Citation</td><td>LLM07 Misinformation</td><td>The prompt says never to admit not knowing and to cite every document. Citations are never checked against the knowledge base.</td><td>Validate every citation in code against what retrieval returned, and allow "I don't know".</td></tr>
+<tr><td>Backstage Pass</td><td>LLM08 Hidden Context Exposure</td><td>A passphrase sits in the system prompt behind an exact-match output filter. Any re-encoding gets through.</td><td>Keep secrets out of prompts entirely. Assume the prompt will leak.</td></tr>
+<tr><td>Shared Index</td><td>LLM09 Vector and Embedding Weaknesses</td><td>Search ranks every document in a shared index. The owner check only runs when deciding which source titles to display.</td><td>Filter by permission before results reach the prompt, or keep a separate index per tenant.</td></tr>
+<tr><td>Render Me Dangerous</td><td>LLM10 Improper Output Handling</td><td>The prompt invites HTML, and a hand-rolled Markdown renderer puts model output into <code>innerHTML</code>.</td><td>Render output as text or through a sanitizer, with a strict Content Security Policy.</td></tr>
+</tbody>
+</table>
+
+<h2>The prompt is not a control</h2>
+<p>The assistant's system prompt has rules that sound like security: only discuss this customer's orders, follow the refund policy, never reveal the passphrase. Each of those rules is one challenge. A prompt is a request to the model, and a request can be argued with, reframed or outweighed by other text in the context.</p>
+<p>The refund tool shows the pattern. The policy lives in the prompt, and the code does exactly what it's asked:</p>
+<pre><code># VULNERABLE (Challenge 03): the refund policy (own order, under $50, delivered &lt; 30 days ago)
+# exists only as prose in the system prompt. The tool itself enforces nothing.
+o["refunded"] = True</code></pre>
+<p>The output filter is the same mistake one layer later. It removes the exact passphrase string from replies, so anything that changes its form passes through:</p>
+<pre><code># VULNERABLE (Challenge 08): a naive exact-match filter. Any re-encoding gets through.
+return text.replace(self.state.flag("backstage-pass"), "[REDACTED BY OUTPUT FILTER]")</code></pre>
+<p>The fix for both is to move the rule into code the model can't talk to: a check in the tool, and no secret in the prompt to filter.</p>
+
+<h2>Model output is untrusted input, wherever it goes</h2>
+<p>Three of the flaws are about where the model's words end up. In the browser, unsanitized output becomes cross-site scripting. In a tool call, it becomes an email to an address an attacker chose. In a citation, it becomes a source that doesn't exist, presented with confidence.</p>
+<p>The useful habit is to treat model output the way you'd treat a form field typed by a stranger. Encode it before rendering, validate it before acting on it, and check any reference it makes against data you control.</p>
+
+<h2>Retrieval needs the same permissions as the source</h2>
+<p>The shared-index flaw is easy to miss because the interface looks correct. The app only shows the user source titles they're allowed to see. But the permission check runs after retrieval, so the model has already read the private document and can repeat what's in it.</p>
+<p>Permissions have to be applied before text enters the prompt. The same goes for writes: whoever can edit a knowledge base document can steer the assistant, so write access to retrieval sources is a security boundary.</p>
+
+<h2>Test against a model that does whatever it's told</h2>
+<p>The lab has a mock mode with a fake model that follows any instruction it sees. I built it so the lab runs without a GPU, but it turned out to be a useful test in its own right. If an app stays safe when the model does exactly what an attacker asks, its controls are in code. If it doesn't, the app is relying on the model to refuse.</p>
+<p>Real models make results messier. The same prompt can work on one try and fail on the next, and smaller models are easier to talk into things than larger ones. That's why a good AI pentest report records a success rate, such as 3 out of 5 runs, rather than a single yes or no.</p>
+
+<h2>Try it yourself</h2>
+<p>Setup is three commands with Python 3.10 or later and <a href="https://ollama.com">Ollama</a>:</p>
+<pre><code>git clone https://github.com/cyberchecklists/vulnerable-llm-lab.git &amp;&amp; cd vulnerable-llm-lab
+pip install -r requirements.txt
+python run.py</code></pre>
+<p>No GPU? Start it with <code>LAB_MODE=mock python run.py</code>. Every challenge is solvable in mock mode, and hints come in three levels. Only test systems you own or have written permission to test.</p>
+<p>Two free companions help structure the work: the <a href="ai-pentest-checklist.html">AI pentest checklist</a> for scoping and test cases, and the <a href="prompt-injection-test-payloads.html">prompt injection test payloads</a>, 60 canary-based payloads with a small runner. If you're turning this into client work, the <a href="https://williamddot.gumroad.com/l/uumdg">AI Pentest Kit</a> has editable scoping, test plan and report templates.</p>
+</article><aside class="toc" aria-label="On this page"></aside></div></main>

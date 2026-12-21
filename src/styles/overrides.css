@@ -1,0 +1,4 @@
+
+/* ---- Knull red/black overrides (hand-written; appended by scripts/make-theme.py) ---- */
+.prose ol>li::before{color:#FCA5A5}
+::selection{background:#DC2626;color:#fff}
