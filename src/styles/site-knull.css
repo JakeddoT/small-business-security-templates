@@ -883,3 +883,4 @@ body:has(.layout:not(.has-toc)) .page-hero .sheet-art{position:absolute;top:50%;
 /* ---- Knull red/black overrides (hand-written; appended by scripts/make-theme.py) ---- */
 .prose ol>li::before{color:#FCA5A5}
 ::selection{background:#DC2626;color:#fff}
+.docx[id],.binder[id]{scroll-margin-top:5rem}

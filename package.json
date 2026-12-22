@@ -4,8 +4,9 @@
   "private": true,
   "scripts": {
     "theme": "python scripts/make-theme.py",
+    "schema": "node scripts/schema.mjs",
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/schema.mjs --check && astro build",
     "preview": "astro preview"
   },
   "dependencies": {
