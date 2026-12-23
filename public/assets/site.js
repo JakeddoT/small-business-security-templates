@@ -66,6 +66,14 @@
     }
   }
 
+  // wide tables become labelled cards on phones (guides and hub pages; before the checklists add their own column)
+  $$(".prose table, .hub-about table").forEach(function (t) {
+    var hs = $$("thead th", t).filter(function (h) { return !h.classList.contains("ck-cell"); });
+    if (hs.length < 3) return;
+    t.classList.add("stack");
+    $$("tbody tr", t).forEach(function (r) { var j = 0; Array.prototype.forEach.call(r.cells, function (c) { if (c.classList.contains("ck-cell")) return; var h = hs[j++]; if (h) c.setAttribute("data-label", h.textContent.trim()); }); });
+  });
+
   /* ---------------------------------------------------------- guide pages */
   var ph = $(".page-hero");
   if (ph) ph.style.setProperty("--hh", ph.offsetHeight + "px");
@@ -129,14 +137,6 @@
         }, function () {});
       });
       var wrap = el("div", "pre-wrap"); pre.parentNode.insertBefore(wrap, pre); wrap.appendChild(pre); wrap.appendChild(b);
-    });
-
-    // wide tables become labelled cards on phones
-    $$(".prose table").forEach(function (t) {
-      var hs = $$("thead th", t).filter(function (h) { return !h.classList.contains("ck-cell"); });
-      if (hs.length < 3) return;
-      t.classList.add("stack");
-      $$("tbody tr", t).forEach(function (r) { var j = 0; Array.prototype.forEach.call(r.cells, function (c) { if (c.classList.contains("ck-cell")) return; var h = hs[j++]; if (h) c.setAttribute("data-label", h.textContent.trim()); }); });
     });
 
     // live checklists: verify each item, seal the list when complete

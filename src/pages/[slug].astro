@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { authorBox } from '../author-box';
 
 const heads = import.meta.glob('../raw/*.head.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const mains = import.meta.glob('../raw/*.main.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
@@ -15,6 +16,15 @@ export function getStaticPaths() {
 
 const { slug } = Astro.params;
 const head = heads[`../raw/${slug}.head.html`];
-const main = mains[`../raw/${slug}.main.html`];
+let main = mains[`../raw/${slug}.main.html`];
+
+// Author box: guides and articles only, just before the related links (or at the end of the article).
+const NO_BIO = new Set(['about', 'contact', 'editorial-policy', 'licenses', 'partners', 'privacy']);
+if (/"@type":"(Article|BlogPosting)"/.test(head) && !NO_BIO.has(slug)) {
+  const related = main.indexOf('<section class="related">');
+  const at = related > 0 ? related : main.lastIndexOf('</article>');
+  if (at < 0) throw new Error(`${slug}: nowhere to put the author box`);
+  main = main.slice(0, at) + authorBox + main.slice(at);
+}
 ---
 <Base head={head}><Fragment set:html={main} /></Base>

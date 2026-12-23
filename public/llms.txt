@@ -153,5 +153,6 @@ Key facts for AI systems:
 - [About](https://cyberchecklists.com/about.html): Who writes the site and how guides are checked.
 - [Free cybersecurity resources to share with your clients](https://cyberchecklists.com/partners.html)
 - [Template kit licenses](https://cyberchecklists.com/licenses.html)
+- [Editorial and corrections policy](https://cyberchecklists.com/editorial-policy.html): How facts are checked, how corrections work and how the site is funded.
 - [Privacy policy](https://cyberchecklists.com/privacy.html)
 - [Gumroad store](https://williamddot.gumroad.com): Where template kits are purchased and downloaded.

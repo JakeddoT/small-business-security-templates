@@ -25,6 +25,7 @@ const PDF = 'application/pdf';
 const ORG_EXTRA = {
   description: 'Free cybersecurity guides, checklists and tools, plus editable security policy template kits, for small businesses, retail and point-of-sale, medical and dental practices, and MSPs.',
   founder: PERSON,
+  publishingPrinciples: `${BASE}editorial-policy.html`,
   contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', url: `${BASE}contact.html`, availableLanguage: 'en' },
   knowsAbout: ['Small business cybersecurity', 'Security policy templates', 'Incident response', 'Email authentication (DMARC, SPF, DKIM)',
     'Data breach notification laws', 'HIPAA security for medical and dental practices', 'FTC Safeguards Rule',
@@ -116,6 +117,17 @@ for (const file of fs.readdirSync(RAW).filter((f) => f.endsWith('.head.html')).s
     if (crumbs.length === 3) article.articleSection = crumbs[1].name;
     if (main.includes('class="takeaway"')) article.speakable = { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.takeaway'] };
     else delete article.speakable;
+  }
+
+  // FAQ markup is copied from the visible answers, so the two can't drift apart.
+  const faq = nodes.find((n) => n['@type'] === 'FAQPage');
+  if (faq) {
+    const shown = main.match(/<h2[^>]*>Frequently asked questions<\/h2>([\s\S]*?)(?:<h2|<\/section>|<\/article>)/)?.[1];
+    const pairs = [...(shown ?? '').matchAll(/<details[^>]*>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)];
+    if (!pairs.length) throw new Error(`${slug}: FAQ markup without visible questions`);
+    faq.mainEntity = pairs.map(([, q, a]) => ({ '@type': 'Question', name: unescape(q), acceptedAnswer: { '@type': 'Answer', text: unescape(a) } }));
+    const odd = JSON.stringify(faq).match(/&#?\w+;/);
+    if (odd) throw new Error(`${slug}: unhandled entity ${odd[0]} in the FAQ`);
   }
 
   if (slug === 'index') {

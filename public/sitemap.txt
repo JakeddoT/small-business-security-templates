@@ -24,6 +24,7 @@ https://cyberchecklists.com/device-and-office-security-guides.html
 https://cyberchecklists.com/dmarc-spf-checker.html
 https://cyberchecklists.com/do-you-need-microsoft-365-backup.html
 https://cyberchecklists.com/domain-name-security-checklist-small-business.html
+https://cyberchecklists.com/editorial-policy.html
 https://cyberchecklists.com/edr-vs-antivirus-small-business.html
 https://cyberchecklists.com/employee-offboarding-checklist.html
 https://cyberchecklists.com/fake-it-support-call-teams-scam.html
