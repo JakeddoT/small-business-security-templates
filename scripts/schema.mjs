@@ -16,7 +16,7 @@ const SITE = { '@id': `${BASE}#website` };
 const PERSON_ID = `${BASE}about.html#william-todd`;
 const PERSON = {
   '@type': 'Person', '@id': PERSON_ID, name: 'William Todd', jobTitle: 'IT Support and Cybersecurity Engineer',
-  url: `${BASE}about.html`, sameAs: ['https://www.linkedin.com/in/william-todd-10919824a/'],
+  url: `${BASE}about.html`, sameAs: ['https://www.linkedin.com/in/william-todd-10919824a/', 'https://github.com/JakeddoT'],
 };
 const FREE = { '@type': 'Offer', price: '0', priceCurrency: 'USD' };
 const XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
