@@ -907,3 +907,6 @@ body:has(.layout:not(.has-toc)) .page-hero .sheet-art{position:absolute;top:50%;
 }
 /* white text on the brighter red was below 4.5:1 */
 .page-hero.urgent .meta-strip .cid{background:#DC2626;border-color:#DC2626}
+
+/* Selected "Yes" on the self-assessment: the base colour is dark red on dark red */
+.q label:has(input[value=y]:checked){color:#FFE9E6}
