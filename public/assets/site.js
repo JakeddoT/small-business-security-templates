@@ -422,7 +422,7 @@
       u.searchParams.set("utm_medium", medium);
       u.searchParams.set("utm_campaign", campaign);
       /* which button on the page: nav, hero, strip, card, bundle, catalog, footer or inline */
-      var spot = a.closest(".hdr") ? "nav" : a.closest(".hero-buy, .ko-buy") ? "hero" : a.closest(".kit-strip") ? "strip"
+      var spot = a.closest(".hdr") ? "nav" : a.closest(".hero-buy, .ko-buy, .kit-shot") ? "hero" : a.closest(".kit-strip") ? "strip"
         : a.closest(".bundle-up") ? "bundle" : a.closest(".card.cta, .kit-prev") ? "card" : a.closest(".doc-buy, .kit-line") ? "catalog"
         : a.closest("footer, .ft-h") ? "footer" : "inline";
       u.searchParams.set("utm_content", spot);
